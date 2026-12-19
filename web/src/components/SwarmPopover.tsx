@@ -95,6 +95,8 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
         <Text sx={{ fontSize: '13px', fontWeight: 600, color: 'fg.default' }}>Swarm Mode</Text>
         <button
           type="button"
+          aria-label="Swarm mode"
+          aria-pressed={swarm.enabled}
           onClick={handleToggleEnabled}
           style={{
             padding: '2px 10px',
@@ -131,6 +133,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
               </Text>
               <button
                 type="button"
+                aria-label="Copy tunnel URL"
                 onClick={handleCopyTunnelUrl}
                 style={smallBtnStyle}
               >
@@ -173,7 +176,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
           <Text sx={{ fontSize: '11px', fontWeight: 600, color: 'fg.muted' }}>
             Invite Keys ({swarm.keyCount})
           </Text>
-          <button type="button" onClick={handleLoadKeys} style={smallBtnStyle}>
+          <button type="button" aria-label={showKeys ? 'Refresh invite keys' : 'View invite keys'} onClick={handleLoadKeys} style={smallBtnStyle}>
             {showKeys ? 'Refresh' : 'View'}
           </button>
         </Box>
@@ -182,6 +185,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
         <Box sx={{ display: 'flex', gap: 1, mb: 1 }}>
           <input
             type="text"
+            aria-label="Invite key label"
             placeholder="Label (e.g. Alice)"
             value={newKeyLabel}
             onChange={e => setNewKeyLabel(e.target.value)}
@@ -199,6 +203,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
           />
           <button
             type="button"
+            aria-label="Generate invite key"
             onClick={handleGenerateKey}
             disabled={!newKeyLabel.trim()}
             style={{
@@ -221,7 +226,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
               <Text sx={{ fontSize: '10px', fontFamily: 'mono', color: 'fg.default', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
                 {inviteUrl}
               </Text>
-              <button type="button" onClick={handleCopyInviteUrl} style={smallBtnStyle}>
+              <button type="button" aria-label="Copy invite URL" onClick={handleCopyInviteUrl} style={smallBtnStyle}>
                 Copy
               </button>
             </Box>
@@ -250,6 +255,7 @@ const SwarmPopover = memo(function SwarmPopover({ swarm, onClose }: SwarmPopover
             </Box>
             <button
               type="button"
+              aria-label={`Revoke invite key ${k.label}`}
               onClick={handleRevokeKey}
               data-full-key={k.fullKey}
               style={{ ...smallBtnStyle, color: '#f85149' }}

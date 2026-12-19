@@ -142,6 +142,7 @@ export const SessionList = memo(function SessionList({ sessions, loading, error,
               {editingId === session.id ? (
                 <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }} onClick={e => e.stopPropagation()}>
                   <TextInput
+                    aria-label="Rename session"
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') handleSaveRename(session.id); if (e.key === 'Escape') setEditing(null); }}

@@ -1441,6 +1441,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
               >
                 <input
                   type="checkbox"
+                  aria-label={`Include ${tab.name} in tiled view`}
                   checked={tab.checked}
                   onChange={handleCheckChange}
                   data-tab-id={tab.id}
@@ -1459,6 +1460,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                   {renamingTabId === tab.id ? (
                     <input
                       autoFocus
+                      aria-label={`Rename terminal ${tab.name}`}
                       value={renameValue}
                       onChange={e => setRenameValue(e.target.value)}
                       onKeyDown={e => {
@@ -1500,6 +1502,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                     as="button"
                     onClick={(e: React.MouseEvent) => { e.stopPropagation(); todoDispatcherRef.current.addItem(tab.lastCommand!); }}
                     title={`Queue: ${tab.lastCommand}`}
+                    aria-label={`Queue last command from ${tab.name}`}
                     sx={{ bg: 'transparent', border: 'none', color: isActive ? 'rgba(255,255,255,0.7)' : 'fg.muted', cursor: 'pointer', p: 0, ml: 1, display: 'flex', flexShrink: 0, ':hover': { color: isActive ? '#ffffff' : 'accent.fg' } }}
                   >
                     <ListUnorderedIcon size={12} />
@@ -1510,6 +1513,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                     as="button"
                     onClick={(e: React.MouseEvent) => { e.stopPropagation(); summarizeTab(tab.id, true); }}
                     title="AI summarize session"
+                    aria-label={`Summarize session ${tab.name}`}
                     sx={{ bg: 'transparent', border: 'none', color: summarizingTabId === tab.id ? 'accent.fg' : isActive ? 'rgba(255,255,255,0.7)' : 'fg.muted', cursor: 'pointer', p: 0, ml: 1, display: 'flex', flexShrink: 0, opacity: summarizingTabId === tab.id ? 0.6 : 1, ':hover': { color: isActive ? '#ffffff' : 'accent.fg' } }}
                   >
                     <SparkleIcon size={12} />
@@ -1520,6 +1524,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                     as="button"
                     onClick={(e: React.MouseEvent) => { e.stopPropagation(); closeAndTerminateTab(tab.id); }}
                     title="Terminate tmux session"
+                    aria-label={`Terminate tmux session ${tab.name}`}
                     sx={{ bg: 'transparent', border: 'none', color: isActive ? 'rgba(255,255,255,0.7)' : 'fg.muted', cursor: 'pointer', p: 0, ml: 1, display: 'flex', flexShrink: 0, ':hover': { color: isActive ? '#ff7b72' : 'danger.fg' } }}
                   >
                     <TrashIcon size={12} />
@@ -1527,6 +1532,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                 )}
                 <Box
                   as="button"
+                  aria-label={`Close terminal ${tab.name}`}
                   onClick={(e: React.MouseEvent) => { e.stopPropagation(); closeTab(tab.id); }}
                   sx={{ bg: 'transparent', border: 'none', color: isActive ? 'rgba(255,255,255,0.7)' : 'fg.muted', cursor: 'pointer', p: 0, ml: 1, display: 'flex', flexShrink: 0, ':hover': { color: isActive ? '#ff7b72' : 'danger.fg' } }}
                 >
@@ -1792,6 +1798,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                     <button
                       type="button"
                       title={`Queue: ${tab.lastCommand}`}
+                      aria-label={`Queue last command from ${tab.name}`}
                       onClick={(e) => { e.stopPropagation(); todoDispatcherRef.current.addItem(tab.lastCommand!); }}
                       style={{
                         background: 'transparent', border: '1px solid',
@@ -1811,6 +1818,7 @@ export const TerminalView = memo(function TerminalView({ onBack }: Props) {
                       </span>
                       <button
                         type="button"
+                        aria-label={`Copy tmux attach command for ${tab.name}`}
                         onClick={(e) => { e.stopPropagation(); navigator.clipboard.writeText(`tmux attach -t ${tab.tmuxSession}`); }}
                         style={{
                           background: 'transparent', border: '1px solid',

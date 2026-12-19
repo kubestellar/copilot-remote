@@ -1,4 +1,4 @@
-import { memo, useState, useCallback } from 'react';
+import { memo, useState, useCallback, useId } from 'react';
 import { Box, Text, TextInput, Button } from '@primer/react';
 import { XIcon } from '@primer/octicons-react';
 import { api } from '../lib/api';
@@ -9,6 +9,7 @@ interface Props {
 }
 
 export const NewSessionDialog = memo(function NewSessionDialog({ onClose, onCreated }: Props) {
+  const fieldId = useId();
   const [prompt, setPrompt] = useState('');
   const [cwd, setCwd] = useState('');
   const [resumeId, setResumeId] = useState('');
@@ -48,8 +49,9 @@ export const NewSessionDialog = memo(function NewSessionDialog({ onClose, onCrea
         </Box>
 
         <Box sx={{ mb: 3 }}>
-          <Text as="label" sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Prompt</Text>
+          <Text as="label" htmlFor={`${fieldId}-prompt`} sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Prompt</Text>
           <TextInput
+            id={`${fieldId}-prompt`}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="What should Copilot do?"
@@ -59,8 +61,9 @@ export const NewSessionDialog = memo(function NewSessionDialog({ onClose, onCrea
         </Box>
 
         <Box sx={{ mb: 3 }}>
-          <Text as="label" sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Working Directory</Text>
+          <Text as="label" htmlFor={`${fieldId}-cwd`} sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Working Directory</Text>
           <TextInput
+            id={`${fieldId}-cwd`}
             value={cwd}
             onChange={(e) => setCwd(e.target.value)}
             placeholder="/path/to/project (optional)"
@@ -69,8 +72,9 @@ export const NewSessionDialog = memo(function NewSessionDialog({ onClose, onCrea
         </Box>
 
         <Box sx={{ mb: 3 }}>
-          <Text as="label" sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Resume Session ID</Text>
+          <Text as="label" htmlFor={`${fieldId}-resume`} sx={{ display: 'block', mb: 1, fontWeight: 'bold', fontSize: 1, color: 'fg.default' }}>Resume Session ID</Text>
           <TextInput
+            id={`${fieldId}-resume`}
             value={resumeId}
             onChange={(e) => setResumeId(e.target.value)}
             placeholder="Session ID to resume (optional)"
