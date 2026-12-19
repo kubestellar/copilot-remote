@@ -178,6 +178,7 @@ export default function SwarmApp() {
             <input
               ref={inputRef}
               type="text"
+              aria-label="Command to add to the queue"
               placeholder="Enter a command to add to the queue..."
               value={inputValue}
               onChange={e => setInputValue(e.target.value.slice(0, SWARM_INPUT_MAX_LENGTH))}

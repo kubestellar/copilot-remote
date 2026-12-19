@@ -308,6 +308,8 @@ const TodoPanel = memo(function TodoPanel({
         </Box>
         <button
           type="button"
+          aria-label="Auto-dispatch"
+          aria-pressed={todoMode}
           onClick={onToggleTodoMode}
           title={todoMode ? 'Disable auto-dispatch' : 'Enable auto-dispatch'}
           style={{
@@ -334,6 +336,7 @@ const TodoPanel = memo(function TodoPanel({
         <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
           <textarea
             ref={inputRef}
+            aria-label="Add command"
             placeholder="Add command... (Shift+Enter for newline)"
             value={inputValue}
             onChange={e => {
@@ -364,6 +367,8 @@ const TodoPanel = memo(function TodoPanel({
           {/* Recurring toggle */}
           <button
             type="button"
+            aria-label="Recurring command"
+            aria-pressed={recurringEnabled}
             onClick={() => setRecurringEnabled(prev => !prev)}
             title={recurringEnabled ? 'Disable recurring' : 'Enable recurring'}
             style={{
@@ -686,6 +691,7 @@ const TodoPanel = memo(function TodoPanel({
               </span>
               <button
                 type="button"
+                aria-label="Close prompt editor"
                 onClick={() => setEditingItemId(null)}
                 style={{
                   background: 'transparent', border: 'none', cursor: 'pointer',
@@ -695,6 +701,7 @@ const TodoPanel = memo(function TodoPanel({
             </div>
             <textarea
               autoFocus
+              aria-label="Edit prompt"
               value={editingValue}
               onChange={e => setEditingValue(e.target.value)}
               onKeyDown={e => {
@@ -839,6 +846,7 @@ function ActionButton({
     <button
       type="button"
       title={title}
+      aria-label={title}
       disabled={disabled}
       onClick={(e) => { e.stopPropagation(); onClick(e); }}
       {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}
